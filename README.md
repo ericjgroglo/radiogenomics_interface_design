@@ -3,6 +3,8 @@
 A modality-agnostic interface for discovering and testing relationships between **imaging
 phenotype** and **gene expression**.
 
+**[Try it live](https://ericjgroglo.github.io/radiogenomics_interface_design/)**
+
 The design argument is in [CASE_STUDY.md](CASE_STUDY.md). This file covers how to run it.
 
 ```bash
@@ -14,6 +16,9 @@ Nothing else is required. The 380-patient cohort, the 18,000-gene expression mat
 of the statistics are generated in the browser from a fixed seed.
 
 > Requires Node 20 or later. Verified on Node 24.
+
+State lives in browser memory, so a reload clears any experiments you have run. Everything
+computes client-side; there is no server.
 
 ## What to look at first
 
