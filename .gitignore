@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+
+# Python backend
+backend/__pycache__/
+backend/.venv/
+backend/*.pyc
+
+# Model weights are never committed — see backend/encoder.py
+backend/checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Working spec, not published
+RADIOGENOMICS_WORKBENCH_SPEC.md
+
+# Build artifacts
+tsconfig.tsbuildinfo
+*.tsbuildinfo

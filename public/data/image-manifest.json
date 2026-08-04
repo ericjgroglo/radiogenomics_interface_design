@@ -1,0 +1,459 @@
+{
+  "generatedAt": "1970-01-01T00:00:00.000Z",
+  "seed": 20260803,
+  "caseSize": 192,
+  "cases": [
+    {
+      "sampleId": "RG-B-0180",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-B-0180/base_00.png",
+        "/img/cases/RG-B-0180/base_01.png",
+        "/img/cases/RG-B-0180/base_02.png",
+        "/img/cases/RG-B-0180/base_03.png",
+        "/img/cases/RG-B-0180/base_04.png",
+        "/img/cases/RG-B-0180/base_05.png",
+        "/img/cases/RG-B-0180/base_06.png",
+        "/img/cases/RG-B-0180/base_07.png",
+        "/img/cases/RG-B-0180/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-B-0180/overlay_00.png",
+        "/img/cases/RG-B-0180/overlay_01.png",
+        "/img/cases/RG-B-0180/overlay_02.png",
+        "/img/cases/RG-B-0180/overlay_03.png",
+        "/img/cases/RG-B-0180/overlay_04.png",
+        "/img/cases/RG-B-0180/overlay_05.png",
+        "/img/cases/RG-B-0180/overlay_06.png",
+        "/img/cases/RG-B-0180/overlay_07.png",
+        "/img/cases/RG-B-0180/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0048",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0048/base_00.png",
+        "/img/cases/RG-A-0048/base_01.png",
+        "/img/cases/RG-A-0048/base_02.png",
+        "/img/cases/RG-A-0048/base_03.png",
+        "/img/cases/RG-A-0048/base_04.png",
+        "/img/cases/RG-A-0048/base_05.png",
+        "/img/cases/RG-A-0048/base_06.png",
+        "/img/cases/RG-A-0048/base_07.png",
+        "/img/cases/RG-A-0048/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0048/overlay_00.png",
+        "/img/cases/RG-A-0048/overlay_01.png",
+        "/img/cases/RG-A-0048/overlay_02.png",
+        "/img/cases/RG-A-0048/overlay_03.png",
+        "/img/cases/RG-A-0048/overlay_04.png",
+        "/img/cases/RG-A-0048/overlay_05.png",
+        "/img/cases/RG-A-0048/overlay_06.png",
+        "/img/cases/RG-A-0048/overlay_07.png",
+        "/img/cases/RG-A-0048/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-B-0167",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": false,
+      "attentionTarget": "skull_edge",
+      "baseUrls": [
+        "/img/cases/RG-B-0167/base_00.png",
+        "/img/cases/RG-B-0167/base_01.png",
+        "/img/cases/RG-B-0167/base_02.png",
+        "/img/cases/RG-B-0167/base_03.png",
+        "/img/cases/RG-B-0167/base_04.png",
+        "/img/cases/RG-B-0167/base_05.png",
+        "/img/cases/RG-B-0167/base_06.png",
+        "/img/cases/RG-B-0167/base_07.png",
+        "/img/cases/RG-B-0167/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-B-0167/overlay_00.png",
+        "/img/cases/RG-B-0167/overlay_01.png",
+        "/img/cases/RG-B-0167/overlay_02.png",
+        "/img/cases/RG-B-0167/overlay_03.png",
+        "/img/cases/RG-B-0167/overlay_04.png",
+        "/img/cases/RG-B-0167/overlay_05.png",
+        "/img/cases/RG-B-0167/overlay_06.png",
+        "/img/cases/RG-B-0167/overlay_07.png",
+        "/img/cases/RG-B-0167/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0060",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0060/base_00.png",
+        "/img/cases/RG-A-0060/base_01.png",
+        "/img/cases/RG-A-0060/base_02.png",
+        "/img/cases/RG-A-0060/base_03.png",
+        "/img/cases/RG-A-0060/base_04.png",
+        "/img/cases/RG-A-0060/base_05.png",
+        "/img/cases/RG-A-0060/base_06.png",
+        "/img/cases/RG-A-0060/base_07.png",
+        "/img/cases/RG-A-0060/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0060/overlay_00.png",
+        "/img/cases/RG-A-0060/overlay_01.png",
+        "/img/cases/RG-A-0060/overlay_02.png",
+        "/img/cases/RG-A-0060/overlay_03.png",
+        "/img/cases/RG-A-0060/overlay_04.png",
+        "/img/cases/RG-A-0060/overlay_05.png",
+        "/img/cases/RG-A-0060/overlay_06.png",
+        "/img/cases/RG-A-0060/overlay_07.png",
+        "/img/cases/RG-A-0060/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0070",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0070/base_00.png",
+        "/img/cases/RG-A-0070/base_01.png",
+        "/img/cases/RG-A-0070/base_02.png",
+        "/img/cases/RG-A-0070/base_03.png",
+        "/img/cases/RG-A-0070/base_04.png",
+        "/img/cases/RG-A-0070/base_05.png",
+        "/img/cases/RG-A-0070/base_06.png",
+        "/img/cases/RG-A-0070/base_07.png",
+        "/img/cases/RG-A-0070/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0070/overlay_00.png",
+        "/img/cases/RG-A-0070/overlay_01.png",
+        "/img/cases/RG-A-0070/overlay_02.png",
+        "/img/cases/RG-A-0070/overlay_03.png",
+        "/img/cases/RG-A-0070/overlay_04.png",
+        "/img/cases/RG-A-0070/overlay_05.png",
+        "/img/cases/RG-A-0070/overlay_06.png",
+        "/img/cases/RG-A-0070/overlay_07.png",
+        "/img/cases/RG-A-0070/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0005",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": false,
+      "attentionTarget": "skull_edge",
+      "baseUrls": [
+        "/img/cases/RG-A-0005/base_00.png",
+        "/img/cases/RG-A-0005/base_01.png",
+        "/img/cases/RG-A-0005/base_02.png",
+        "/img/cases/RG-A-0005/base_03.png",
+        "/img/cases/RG-A-0005/base_04.png",
+        "/img/cases/RG-A-0005/base_05.png",
+        "/img/cases/RG-A-0005/base_06.png",
+        "/img/cases/RG-A-0005/base_07.png",
+        "/img/cases/RG-A-0005/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0005/overlay_00.png",
+        "/img/cases/RG-A-0005/overlay_01.png",
+        "/img/cases/RG-A-0005/overlay_02.png",
+        "/img/cases/RG-A-0005/overlay_03.png",
+        "/img/cases/RG-A-0005/overlay_04.png",
+        "/img/cases/RG-A-0005/overlay_05.png",
+        "/img/cases/RG-A-0005/overlay_06.png",
+        "/img/cases/RG-A-0005/overlay_07.png",
+        "/img/cases/RG-A-0005/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0064",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0064/base_00.png",
+        "/img/cases/RG-A-0064/base_01.png",
+        "/img/cases/RG-A-0064/base_02.png",
+        "/img/cases/RG-A-0064/base_03.png",
+        "/img/cases/RG-A-0064/base_04.png",
+        "/img/cases/RG-A-0064/base_05.png",
+        "/img/cases/RG-A-0064/base_06.png",
+        "/img/cases/RG-A-0064/base_07.png",
+        "/img/cases/RG-A-0064/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0064/overlay_00.png",
+        "/img/cases/RG-A-0064/overlay_01.png",
+        "/img/cases/RG-A-0064/overlay_02.png",
+        "/img/cases/RG-A-0064/overlay_03.png",
+        "/img/cases/RG-A-0064/overlay_04.png",
+        "/img/cases/RG-A-0064/overlay_05.png",
+        "/img/cases/RG-A-0064/overlay_06.png",
+        "/img/cases/RG-A-0064/overlay_07.png",
+        "/img/cases/RG-A-0064/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0151",
+      "modality": "mri",
+      "frames": 9,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0151/base_00.png",
+        "/img/cases/RG-A-0151/base_01.png",
+        "/img/cases/RG-A-0151/base_02.png",
+        "/img/cases/RG-A-0151/base_03.png",
+        "/img/cases/RG-A-0151/base_04.png",
+        "/img/cases/RG-A-0151/base_05.png",
+        "/img/cases/RG-A-0151/base_06.png",
+        "/img/cases/RG-A-0151/base_07.png",
+        "/img/cases/RG-A-0151/base_08.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0151/overlay_00.png",
+        "/img/cases/RG-A-0151/overlay_01.png",
+        "/img/cases/RG-A-0151/overlay_02.png",
+        "/img/cases/RG-A-0151/overlay_03.png",
+        "/img/cases/RG-A-0151/overlay_04.png",
+        "/img/cases/RG-A-0151/overlay_05.png",
+        "/img/cases/RG-A-0151/overlay_06.png",
+        "/img/cases/RG-A-0151/overlay_07.png",
+        "/img/cases/RG-A-0151/overlay_08.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0011",
+      "modality": "he",
+      "frames": 12,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0011/base_00.png",
+        "/img/cases/RG-A-0011/base_01.png",
+        "/img/cases/RG-A-0011/base_02.png",
+        "/img/cases/RG-A-0011/base_03.png",
+        "/img/cases/RG-A-0011/base_04.png",
+        "/img/cases/RG-A-0011/base_05.png",
+        "/img/cases/RG-A-0011/base_06.png",
+        "/img/cases/RG-A-0011/base_07.png",
+        "/img/cases/RG-A-0011/base_08.png",
+        "/img/cases/RG-A-0011/base_09.png",
+        "/img/cases/RG-A-0011/base_10.png",
+        "/img/cases/RG-A-0011/base_11.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0011/overlay_00.png",
+        "/img/cases/RG-A-0011/overlay_01.png",
+        "/img/cases/RG-A-0011/overlay_02.png",
+        "/img/cases/RG-A-0011/overlay_03.png",
+        "/img/cases/RG-A-0011/overlay_04.png",
+        "/img/cases/RG-A-0011/overlay_05.png",
+        "/img/cases/RG-A-0011/overlay_06.png",
+        "/img/cases/RG-A-0011/overlay_07.png",
+        "/img/cases/RG-A-0011/overlay_08.png",
+        "/img/cases/RG-A-0011/overlay_09.png",
+        "/img/cases/RG-A-0011/overlay_10.png",
+        "/img/cases/RG-A-0011/overlay_11.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0088",
+      "modality": "he",
+      "frames": 12,
+      "attentionOnTissue": false,
+      "attentionTarget": "slide_background",
+      "baseUrls": [
+        "/img/cases/RG-A-0088/base_00.png",
+        "/img/cases/RG-A-0088/base_01.png",
+        "/img/cases/RG-A-0088/base_02.png",
+        "/img/cases/RG-A-0088/base_03.png",
+        "/img/cases/RG-A-0088/base_04.png",
+        "/img/cases/RG-A-0088/base_05.png",
+        "/img/cases/RG-A-0088/base_06.png",
+        "/img/cases/RG-A-0088/base_07.png",
+        "/img/cases/RG-A-0088/base_08.png",
+        "/img/cases/RG-A-0088/base_09.png",
+        "/img/cases/RG-A-0088/base_10.png",
+        "/img/cases/RG-A-0088/base_11.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0088/overlay_00.png",
+        "/img/cases/RG-A-0088/overlay_01.png",
+        "/img/cases/RG-A-0088/overlay_02.png",
+        "/img/cases/RG-A-0088/overlay_03.png",
+        "/img/cases/RG-A-0088/overlay_04.png",
+        "/img/cases/RG-A-0088/overlay_05.png",
+        "/img/cases/RG-A-0088/overlay_06.png",
+        "/img/cases/RG-A-0088/overlay_07.png",
+        "/img/cases/RG-A-0088/overlay_08.png",
+        "/img/cases/RG-A-0088/overlay_09.png",
+        "/img/cases/RG-A-0088/overlay_10.png",
+        "/img/cases/RG-A-0088/overlay_11.png"
+      ]
+    },
+    {
+      "sampleId": "RG-B-0200",
+      "modality": "he",
+      "frames": 12,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-B-0200/base_00.png",
+        "/img/cases/RG-B-0200/base_01.png",
+        "/img/cases/RG-B-0200/base_02.png",
+        "/img/cases/RG-B-0200/base_03.png",
+        "/img/cases/RG-B-0200/base_04.png",
+        "/img/cases/RG-B-0200/base_05.png",
+        "/img/cases/RG-B-0200/base_06.png",
+        "/img/cases/RG-B-0200/base_07.png",
+        "/img/cases/RG-B-0200/base_08.png",
+        "/img/cases/RG-B-0200/base_09.png",
+        "/img/cases/RG-B-0200/base_10.png",
+        "/img/cases/RG-B-0200/base_11.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-B-0200/overlay_00.png",
+        "/img/cases/RG-B-0200/overlay_01.png",
+        "/img/cases/RG-B-0200/overlay_02.png",
+        "/img/cases/RG-B-0200/overlay_03.png",
+        "/img/cases/RG-B-0200/overlay_04.png",
+        "/img/cases/RG-B-0200/overlay_05.png",
+        "/img/cases/RG-B-0200/overlay_06.png",
+        "/img/cases/RG-B-0200/overlay_07.png",
+        "/img/cases/RG-B-0200/overlay_08.png",
+        "/img/cases/RG-B-0200/overlay_09.png",
+        "/img/cases/RG-B-0200/overlay_10.png",
+        "/img/cases/RG-B-0200/overlay_11.png"
+      ]
+    },
+    {
+      "sampleId": "RG-A-0023",
+      "modality": "he",
+      "frames": 12,
+      "attentionOnTissue": true,
+      "attentionTarget": "lesion",
+      "baseUrls": [
+        "/img/cases/RG-A-0023/base_00.png",
+        "/img/cases/RG-A-0023/base_01.png",
+        "/img/cases/RG-A-0023/base_02.png",
+        "/img/cases/RG-A-0023/base_03.png",
+        "/img/cases/RG-A-0023/base_04.png",
+        "/img/cases/RG-A-0023/base_05.png",
+        "/img/cases/RG-A-0023/base_06.png",
+        "/img/cases/RG-A-0023/base_07.png",
+        "/img/cases/RG-A-0023/base_08.png",
+        "/img/cases/RG-A-0023/base_09.png",
+        "/img/cases/RG-A-0023/base_10.png",
+        "/img/cases/RG-A-0023/base_11.png"
+      ],
+      "overlayUrls": [
+        "/img/cases/RG-A-0023/overlay_00.png",
+        "/img/cases/RG-A-0023/overlay_01.png",
+        "/img/cases/RG-A-0023/overlay_02.png",
+        "/img/cases/RG-A-0023/overlay_03.png",
+        "/img/cases/RG-A-0023/overlay_04.png",
+        "/img/cases/RG-A-0023/overlay_05.png",
+        "/img/cases/RG-A-0023/overlay_06.png",
+        "/img/cases/RG-A-0023/overlay_07.png",
+        "/img/cases/RG-A-0023/overlay_08.png",
+        "/img/cases/RG-A-0023/overlay_09.png",
+        "/img/cases/RG-A-0023/overlay_10.png",
+        "/img/cases/RG-A-0023/overlay_11.png"
+      ]
+    }
+  ],
+  "featureMaps": [
+    {
+      "depth": "early",
+      "layerLabel": "conv1 (early)",
+      "channelUrls": [
+        "/img/features/early_00.png",
+        "/img/features/early_01.png",
+        "/img/features/early_02.png",
+        "/img/features/early_03.png",
+        "/img/features/early_04.png",
+        "/img/features/early_05.png",
+        "/img/features/early_06.png",
+        "/img/features/early_07.png",
+        "/img/features/early_08.png",
+        "/img/features/early_09.png",
+        "/img/features/early_10.png",
+        "/img/features/early_11.png",
+        "/img/features/early_12.png",
+        "/img/features/early_13.png",
+        "/img/features/early_14.png",
+        "/img/features/early_15.png"
+      ]
+    },
+    {
+      "depth": "mid",
+      "layerLabel": "layer2 (mid)",
+      "channelUrls": [
+        "/img/features/mid_00.png",
+        "/img/features/mid_01.png",
+        "/img/features/mid_02.png",
+        "/img/features/mid_03.png",
+        "/img/features/mid_04.png",
+        "/img/features/mid_05.png",
+        "/img/features/mid_06.png",
+        "/img/features/mid_07.png",
+        "/img/features/mid_08.png",
+        "/img/features/mid_09.png",
+        "/img/features/mid_10.png",
+        "/img/features/mid_11.png",
+        "/img/features/mid_12.png",
+        "/img/features/mid_13.png",
+        "/img/features/mid_14.png",
+        "/img/features/mid_15.png"
+      ]
+    },
+    {
+      "depth": "late",
+      "layerLabel": "layer4 (late)",
+      "channelUrls": [
+        "/img/features/late_00.png",
+        "/img/features/late_01.png",
+        "/img/features/late_02.png",
+        "/img/features/late_03.png",
+        "/img/features/late_04.png",
+        "/img/features/late_05.png",
+        "/img/features/late_06.png",
+        "/img/features/late_07.png",
+        "/img/features/late_08.png",
+        "/img/features/late_09.png",
+        "/img/features/late_10.png",
+        "/img/features/late_11.png",
+        "/img/features/late_12.png",
+        "/img/features/late_13.png",
+        "/img/features/late_14.png",
+        "/img/features/late_15.png"
+      ]
+    }
+  ],
+  "evidence": {
+    "burned_in_1": "/img/evidence/burned_in_1.png",
+    "burned_in_2": "/img/evidence/burned_in_2.png",
+    "burned_in_3": "/img/evidence/burned_in_3.png",
+    "slide_label_1": "/img/evidence/slide_label_1.png"
+  },
+  "sites": [
+    "SITE-A",
+    "SITE-B",
+    "SITE-C",
+    "SITE-D"
+  ]
+}

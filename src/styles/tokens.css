@@ -1,0 +1,49 @@
+/* Design tokens, . The single source of truth for color, type and density.
+   Components consume these through the Tailwind theme, never as raw values. */
+
+:root {
+  /* surfaces */
+  --bg-base: #0e1116;
+  --bg-panel: #161a21;
+  --bg-panel-raised: #1d222b;
+  --border-subtle: #262c36;
+  --border-strong: #3a424f;
+
+  /* text */
+  --text-primary: #e6eaf0;
+  --text-secondary: #9aa4b2;
+  --text-tertiary: #616c7c;
+
+  /* semantic */
+  --accent: #4c8dff;
+  --positive: #3fb950;
+  --negative: #f85149;
+  --caution: #d29922;
+  --teaching: #a371f7;
+
+  /* modality encoding. Never used alone, always paired with icon or label. */
+  --modality-mri: #4c8dff;
+  --modality-ct: #58a6ff;
+  --modality-pet: #db6d28;
+  --modality-slide: #8ddb6d;
+
+  /* type */
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* density, base row 28px, compact 24px */
+  --row-base: 28px;
+  --row-compact: 24px;
+
+  /* motion, 120ms ease-out; 0ms for keyboard-triggered changes */
+  --motion-fast: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* Respect the OS setting without breaking the instrument-panel identity:
+   we only drop motion, never the density or the contrast. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+  }
+}
