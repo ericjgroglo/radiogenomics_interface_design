@@ -51,6 +51,7 @@ import type {
   TrainingTelemetry,
   Warning,
 } from '@/types/domain';
+import { asset, withAssetBase } from '@/lib/assets';
 
 // ---------------------------------------------------------------- fixtures
 
@@ -300,12 +301,13 @@ export function KitchenSink() {
 
   useEffect(() => {
     const fixtures = privacyFixtures();
-    fetch('/data/image-manifest.json')
+    fetch(asset('data/image-manifest.json'))
       .then((r) => r.json())
+      .then((m) => withAssetBase(m))
       .then((m) => {
-        setReport(runChecks(fixtures.find((f) => f.problems.length === 0)!, m().evidence));
-        setFailedReport(runChecks(fixtures.find((f) => f.problems.some((p) => p.severity === 'fail'))!, m().evidence));
-        const c = m().cases[0];
+        setReport(runChecks(fixtures.find((f) => f.problems.length === 0)!, m.evidence));
+        setFailedReport(runChecks(fixtures.find((f) => f.problems.some((p) => p.severity === 'fail'))!, m.evidence));
+        const c = m.cases[0];
         setAttribution({
           sampleId: c.sampleId,
           method: 'gradcam',
@@ -320,7 +322,7 @@ export function KitchenSink() {
           attentionOnTissue: c.attentionOnTissue,
         });
       })
-      .catch(() => undefined);
+      .catch((e) => console.error('kitchen-sink: image manifest failed to load', e));
   }, []);
 
   // drive the live-metric demo so the "not yet stable" transition is observable

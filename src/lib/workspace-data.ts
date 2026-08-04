@@ -32,6 +32,7 @@ import type {
   ImagingStudy,
   ModalityId,
 } from '@/types/domain';
+import { asset } from './assets';
 
 export const DEMO_DATASET_ID = 'ds-demo-v3';
 export const DEMO_DATASET_NAME = 'Glioma multimodal cohort v3';
@@ -122,7 +123,7 @@ export function getStudies(): ImagingStudy[] {
     segmentationSource: r.segmentationSource,
     acquisitionSite: r.acquisitionSite,
     deidentStatus: 'cleared' as const,
-    previewUrl: `/img/preview/${r.previewKey}.png`,
+    previewUrl: asset(`img/preview/${r.previewKey}.png`),
   }));
   return studiesCache;
 }

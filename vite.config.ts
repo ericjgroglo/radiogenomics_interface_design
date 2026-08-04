@@ -3,7 +3,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
+// A project Pages site is served from /<repo>/, a local dev server from /.
+// BASE_PATH lets the deploy script pick the prefix without changing anything else.
+const base = process.env.BASE_PATH ?? '/';
+
 export default defineConfig({
+  base,
   plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },

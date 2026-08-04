@@ -44,7 +44,7 @@ export function Workspace() {
   const comparisonIds = useWorkspace((s) => s.comparisonIds);
   const deleteExperiment = useWorkspace((s) => s.deleteExperiment);
 
-  const profile = useMemo(() => getDatasetProfile, []);
+  const profile = useMemo(() => getDatasetProfile(), []);
   const dataset = datasets.find((d) => d.id === activeId);
   const scan = scans[activeId] ?? null;
 
@@ -72,13 +72,13 @@ export function Workspace() {
       {/* cohort at a glance, the ragged coverage is the point, not a caveat */}
       <Panel title={dataset?.name ?? 'Dataset'} bodyClassName="flex flex-col gap-4">
         <div className="flex flex-wrap gap-6">
-          <Stat label="patients" value={integer(profile().nSamples)} />
-          <Stat label="genes" value={integer(profile().nGenes)} />
-          <Stat label="contributing sites" value={String(profile().sites.length)} />
+          <Stat label="patients" value={integer(profile.nSamples)} />
+          <Stat label="genes" value={integer(profile.nGenes)} />
+          <Stat label="contributing sites" value={String(profile.sites.length)} />
           <Stat
             label="with 2+ volumetric modalities"
-            value={integer(profile().nWithBothModalities)}
-            tone={profile().nWithBothModalities < profile().nSamples * 0.5 ? 'caution' : 'default'}
+            value={integer(profile.nWithBothModalities)}
+            tone={profile.nWithBothModalities < profile.nSamples * 0.5 ? 'caution' : 'default'}
           />
           <div className="flex flex-col gap-0.5">
             <span className="text-micro uppercase tracking-wide text-tertiary">de-identification</span>
@@ -89,7 +89,7 @@ export function Workspace() {
         <div className="flex flex-col gap-1.5">
           <span className="text-micro uppercase tracking-wide text-tertiary">Modality coverage</span>
           <div className="flex flex-col gap-1">
-            {profile().modalityCoverage.map((c) => (
+            {profile.modalityCoverage.map((c) => (
               <div key={c.modality} className="flex items-center gap-2">
                 <div className="w-[170px] shrink-0">
                   <ModalityChip modality={c.modality} size="sm" />
@@ -109,8 +109,8 @@ export function Workspace() {
                 </span>
                 {c.share < 1 && (
                   <span className="flex items-center gap-1.5 text-micro text-tertiary">
-                    <HatchedCell title={`${profile().nSamples - c.n} patients lack this modality`} />
-                    {integer(profile().nSamples - c.n)} without
+                    <HatchedCell title={`${profile.nSamples - c.n} patients lack this modality`} />
+                    {integer(profile.nSamples - c.n)} without
                   </span>
                 )}
               </div>
@@ -126,7 +126,7 @@ export function Workspace() {
         <div className="flex flex-col gap-1.5">
           <span className="text-micro uppercase tracking-wide text-tertiary">Sites</span>
           <div className="flex flex-wrap gap-4">
-            {profile().sites.map((s) => (
+            {profile.sites.map((s) => (
               <div key={s.site} className="flex flex-col gap-0.5">
                 <span className="text-sec text-secondary">{siteLabel(s.site)}</span>
                 <span className="num text-micro text-tertiary">
@@ -138,11 +138,11 @@ export function Workspace() {
               </div>
             ))}
           </div>
-          {profile().channelGaps.length > 0 && (
+          {profile.channelGaps.length > 0 && (
             <p className="text-micro leading-snug max-w-[760px]" style={{ color: 'var(--caution)' }}>
-              {profile().channelGaps
+              {profile.channelGaps
                 .filter((g) => {
-                  const cov = profile().modalityCoverage.find((c) => c.modality === g.modality);
+                  const cov = profile.modalityCoverage.find((c) => c.modality === g.modality);
                   return g.missingCount > 0 && g.missingCount < (cov?.n ?? 0);
                 })
                 .map((g) => `${g.channel} missing from ${g.missingCount} ${MODALITY_REGISTRY[g.modality].label} studies`)

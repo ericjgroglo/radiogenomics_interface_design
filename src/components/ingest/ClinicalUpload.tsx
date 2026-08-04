@@ -14,8 +14,9 @@ import { Button, CsvColumnMapper, EmptyState, Panel, Spinner, missingRequiredRol
 import { useWorkspace } from '@/store/workspace';
 import { integer } from '@/lib/format';
 import type { ClinicalRole, ClinicalTableDraft } from '@/types/domain';
+import { asset } from '@/lib/assets';
 
-const SAMPLE = { path: '/data/clinical.csv', label: 'clinical.csv' };
+const SAMPLE = { path: asset('data/clinical.csv'), label: 'clinical.csv' };
 
 export interface ClinicalUploadProps {
   draft: ClinicalTableDraft | null;

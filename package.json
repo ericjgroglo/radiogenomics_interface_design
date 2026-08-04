@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "generate:data": "tsx scripts/generate-data.ts",
     "generate:slices": "tsx scripts/generate-slices.ts",
-    "generate": "npm run generate:data && npm run generate:slices"
+    "generate": "npm run generate:data && npm run generate:slices",
+    "deploy": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "d3": "^7.9.0",

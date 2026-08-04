@@ -23,12 +23,13 @@ import type {
   ExpressionNormalization,
   ExpressionUnits,
 } from '@/types/domain';
+import { asset } from '@/lib/assets';
 
 const SAMPLE_FILES = [
-  { path: '/data/expression_demo.csv', label: 'expression_demo.csv', note: '2,400 genes × 380 samples, Ensembl IDs, the ordinary path' },
-  { path: '/data/expression_samples_as_rows.csv', label: 'expression_samples_as_rows.csv', note: 'transposed, HGNC symbols, tests orientation detection' },
-  { path: '/data/expression_raw_counts.csv', label: 'expression_raw_counts.csv', note: 'integer counts, tests unit inference' },
-  { path: '/data/expression_near_miss_ids.csv', label: 'expression_near_miss_ids.csv', note: 'vial-suffixed IDs, tests the fuzzy join' },
+  { path: asset('data/expression_demo.csv'), label: 'expression_demo.csv', note: '2,400 genes × 380 samples, Ensembl IDs, the ordinary path' },
+  { path: asset('data/expression_samples_as_rows.csv'), label: 'expression_samples_as_rows.csv', note: 'transposed, HGNC symbols, tests orientation detection' },
+  { path: asset('data/expression_raw_counts.csv'), label: 'expression_raw_counts.csv', note: 'integer counts, tests unit inference' },
+  { path: asset('data/expression_near_miss_ids.csv'), label: 'expression_near_miss_ids.csv', note: 'vial-suffixed IDs, tests the fuzzy join' },
 ];
 
 const UNIT_OPTIONS: { value: ExpressionUnits; label: string }[] = [

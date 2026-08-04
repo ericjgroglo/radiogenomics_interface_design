@@ -39,6 +39,7 @@ import {
   getDemoDataset,
   getSamples,
 } from '@/lib/workspace-data';
+import { asset, withAssetBase } from '@/lib/assets';
 
 const CODE_VERSION = 'workbench@0.1.0';
 const OPERATOR = 'you';
@@ -46,8 +47,9 @@ const OPERATOR = 'you';
 let manifestPromise: Promise<ImageManifest | null> | null = null;
 function loadImageManifest(): Promise<ImageManifest | null> {
   if (!manifestPromise) {
-    manifestPromise = fetch('/data/image-manifest.json')
+    manifestPromise = fetch(asset('data/image-manifest.json'))
       .then((r) => (r.ok ? r.json() : null))
+      .then((m) => (m ? withAssetBase(m) : null))
       .catch(() => null);
   }
   return manifestPromise;
