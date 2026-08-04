@@ -1,85 +1,157 @@
 /**
  * Performance.
  *
- * Metrics with CIs, a per-fold **strip plot** (not bars, "fold variance must be visible"),
- * calibration where it applies, and Kaplan–Meier with a log-rank p and concordance index
- * for Goal B.
+ * The figures on this tab answer three different questions, and used to be laid out as one
+ * undifferentiated wall. They are now grouped by question, in the order a reader needs them:
  *
- * The strip plot is the reason this tab is worth reading. A bar chart of the mean hides
- * exactly the thing a reader needs: how much the answer depended on who was held out.
+ *   1. What is the answer?          the headline metric, at headline size
+ *   2. How much should I trust it?  the interval, the fold spread, the calibration
+ *   3. What produced it?            effective n, folds, seed, what was excluded
+ *
+ * The order matters as much as the grouping. A reader who stops after the first group has
+ * the number; one who stops after the second knows whether to believe it. Putting "what
+ * produced it" first, which is the order the data model suggests, buries the answer.
  */
-import { cx } from '@/lib/cx';
+
 import { MetricValue } from '@/components/primitives/MetricValue';
-import { Panel, TermGloss } from '@/components/primitives';
-import { num, pValue } from '@/lib/format';
+import { Figure, FigureRow, Panel, Section, StatGroup, TermGloss } from '@/components/primitives';
+import { integer, num, pValue } from '@/lib/format';
 import { mean, sd } from '@/lib/stats';
 import type { Experiment, ExperimentResult, SurvivalCurve } from '@/types/domain';
 
 export function PerformanceTab({ experiment, result }: { experiment: Experiment; result: ExperimentResult }) {
   const perFold = result.perFold.filter((f) => Number.isFinite(f.metric));
+  const primary = result.metrics[0];
+  const secondary = result.metrics.slice(1);
+  const scored = result.embedding.filter((p) => p.method === 'pca').length;
+
+  const values = perFold.map((f) => f.metric);
+  const spread = values.length > 1 ? sd(values) : 0;
+  const intervalWidth = primary ? primary.ci95[1] - primary.ci95[0] : NaN;
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-[minmax(300px,1fr)_1.4fr] gap-3 items-start">
-        <Panel title="Headline" bodyClassName="flex flex-col gap-4">
-          {result.metrics.map((m) => (
-            <MetricValue key={m.name} metric={m} size="lg" showName />
-          ))}
-          <p className="text-micro text-tertiary leading-snug">
-            Every number here carries a{' '}
-            <TermGloss term="confidence_interval">95% interval</TermGloss>, and there is no display mode
-            that hides it. The tick on the bar marks the value that would mean no skill at all.
-          </p>
-        </Panel>
+    <div className="flex flex-col gap-5">
+      {/* ------------------------------------------------ 1. the answer */}
+      <Section title="The result" caption="What this run measured, on the patients it held out.">
+        <div className="grid grid-cols-[minmax(340px,1fr)_1.1fr] gap-3 items-stretch">
+          <Panel bodyClassName="flex flex-col gap-4 justify-center h-full">
+            {primary ? (
+              <MetricValue metric={primary} size="lg" showName />
+            ) : (
+              <span className="text-sec text-tertiary">No metric was produced.</span>
+            )}
+            {secondary.map((m) => (
+              <MetricValue key={m.name} metric={m} size="md" showName />
+            ))}
+          </Panel>
 
-        <Panel
-          title={`Per-fold spread · ${perFold.length} folds`}
-          bodyClassName="flex flex-col gap-3"
-        >
-          <FoldStrip perFold={perFold} nullValue={result.metrics[0]?.nullValue ?? 0} />
-        </Panel>
-      </div>
+          <StatGroup label="How to read this" hint="every figure carries its interval">
+            <p className="text-sec text-secondary leading-relaxed">
+              The bar under each number marks the{' '}
+              <TermGloss term="confidence_interval">95% interval</TermGloss> and the vertical tick shows the
+              value that would mean no skill at all. An interval that straddles that tick has not
+              demonstrated anything, however good the headline looks.
+            </p>
+            <p className="text-sec text-tertiary leading-relaxed">
+              There is no display mode in this workbench that shows a metric without its interval.
+            </p>
+          </StatGroup>
+        </div>
+      </Section>
 
-      {result.calibration && result.calibration.length > 2 && (
-        <Panel title="Calibration" bodyClassName="flex gap-5 items-start">
-          <CalibrationPlot points={result.calibration} />
-          <p className="text-sec text-secondary leading-relaxed max-w-[420px]">
-            <TermGloss term="calibration">Calibration</TermGloss> asks whether the predicted
-            probabilities match observed rates, of the cases called 70% likely, about 70% should be
-            positive. A model can rank cases correctly and still be badly calibrated, which stops
-            mattering the moment somebody uses the number to make a decision rather than to sort a list.
-          </p>
-        </Panel>
-      )}
+      {/* ------------------------------------------------ 2. how much to trust it */}
+      <Section
+        title="How reliable is it"
+        caption="The same result, viewed as the spread it came from. Two runs whose fold clouds overlap have not been shown to differ, whatever their means do."
+      >
+        <div className="grid grid-cols-[1.4fr_minmax(300px,1fr)] gap-3 items-start">
+          <Panel title={`Per-fold spread · ${perFold.length} folds`} bodyClassName="flex flex-col gap-3">
+            <FoldStrip perFold={perFold} nullValue={primary?.nullValue ?? 0} />
+          </Panel>
 
+          <div className="flex flex-col gap-3">
+            <StatGroup label="Stability">
+              <FigureRow cols={2}>
+                <Figure
+                  value={num(intervalWidth, 2)}
+                  label="interval width"
+                  tone={intervalWidth > 0.3 ? 'caution' : 'default'}
+                  title="Upper bound minus lower bound of the 95% interval"
+                />
+                <Figure
+                  value={num(spread, 3)}
+                  label="fold-to-fold sd"
+                  tone={spread > 0.12 ? 'caution' : 'default'}
+                  title="Standard deviation of the per-fold metric"
+                />
+              </FigureRow>
+              <p
+                className="text-micro leading-snug"
+                style={{ color: spread > 0.12 || intervalWidth > 0.3 ? 'var(--caution)' : 'var(--text-tertiary)' }}
+              >
+                {spread > 0.12
+                  ? 'The answer depends substantially on which patients were held out. Treat the headline as a hypothesis.'
+                  : intervalWidth > 0.3
+                    ? 'Folds agree, but the sample size cannot pin down how large the effect is.'
+                    : 'Folds agree closely, so the headline is not an artifact of one convenient split.'}
+              </p>
+            </StatGroup>
+
+            {result.calibration && result.calibration.length > 2 && (
+              <StatGroup label="Calibration" hint="do the probabilities mean anything">
+                <div className="flex gap-3 items-start">
+                  <CalibrationPlot points={result.calibration} />
+                  <p className="text-micro text-tertiary leading-snug">
+                    Of the cases called 70% likely, about 70% should be positive. A model can rank cases
+                    correctly and still be badly calibrated, which starts to matter the moment the number
+                    is used to make a decision rather than to sort a list.
+                  </p>
+                </div>
+              </StatGroup>
+            )}
+          </div>
+        </div>
+      </Section>
+
+      {/* ------------------------------------------------ survival, when it applies */}
       {result.survivalCurves && result.survivalCurves.length > 0 && (
-        <Panel title="Survival by predicted risk" bodyClassName="flex gap-5 items-start flex-wrap">
-          <KaplanMeier curves={result.survivalCurves} />
-          <SurvivalReadout curves={result.survivalCurves} result={result} />
-        </Panel>
+        <Section
+          title="Survival by predicted risk"
+          caption="Curves separating is suggestive. The log-rank test is what decides whether the separation is more than chance."
+        >
+          <Panel bodyClassName="flex gap-6 items-start flex-wrap">
+            <KaplanMeier curves={result.survivalCurves} />
+            <SurvivalReadout curves={result.survivalCurves} result={result} />
+          </Panel>
+        </Section>
       )}
 
-      <Panel title="What this run actually used" bodyClassName="grid grid-cols-4 gap-4">
-        <Stat label="samples scored" value={num(result.embedding.filter((p) => p.method === 'pca').length, 0)} />
-        <Stat label="folds" value={String(result.perFold.length)} />
-        <Stat label="split seed" value={String(experiment.validation.seed)} />
-        <Stat label="genes ranked" value={num(result.geneRankings.length, 0)} />
-      </Panel>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <span className="text-micro uppercase tracking-wide text-tertiary">{label}</span>
-      <span className="num text-base text-primary">{value}</span>
+      {/* ------------------------------------------------ 3. what produced it */}
+      <Section
+        title="What produced this"
+        caption="The conditions the number was measured under. Anything that changes these changes what the number means."
+      >
+        <StatGroup label="Run conditions">
+          <FigureRow cols={5}>
+            <Figure value={integer(scored)} label="patients scored" />
+            <Figure value={String(result.perFold.length)} label="folds" />
+            <Figure value={String(experiment.validation.seed)} label="split seed" />
+            <Figure value={integer(result.geneRankings.length)} label="genes ranked" />
+            <Figure
+              value={integer(result.attributions.length)}
+              label="cases with attributions"
+              tone={result.attributions.length ? 'default' : 'muted'}
+            />
+          </FigureRow>
+        </StatGroup>
+      </Section>
     </div>
   );
 }
 
 /**
- * One dot per fold on a shared axis. is explicit that this must not be bars.
+ * One dot per fold on a shared axis, rather than a bar of the mean. A bar would hide the
+ * one thing a reader needs here: how much the answer depended on who was held out.
  */
 function FoldStrip({
   perFold,
@@ -94,76 +166,75 @@ function FoldStrip({
 
   const values = perFold.map((f) => f.metric);
   const m = mean(values);
-  const spread = sd(values);
-  const lo = Math.min(...values, nullValue) - 0.05;
-  const hi = Math.max(...values, nullValue) + 0.05;
+  const lo = Math.min(...values, nullValue) - 0.06;
+  const hi = Math.max(...values, nullValue) + 0.06;
   const span = hi - lo || 1;
   const pct = (v: number) => ((v - lo) / span) * 100;
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="relative h-[76px]">
-        {/* axis */}
-        <div className="absolute inset-x-0 top-[34px] h-[1px] bg-subtle" />
-        {/* no-skill line */}
+    <div className="flex flex-col gap-3">
+      <div className="relative h-[72px]">
+        <div className="absolute inset-x-0 top-[36px] h-px bg-subtle" />
         <div
-          className="absolute top-[18px] h-[32px] w-[1px] bg-strong"
+          className="absolute top-[20px] h-[32px] w-px bg-strong"
           style={{ left: `${pct(nullValue)}%` }}
           title={`no skill = ${nullValue}`}
         />
-        {/* mean */}
         <div
-          className="absolute top-[10px] h-[48px] w-[2px]"
+          className="absolute top-[12px] h-[48px] w-[2px] rounded-full"
           style={{ left: `${pct(m)}%`, background: 'var(--accent)' }}
           title={`mean ${num(m, 3)}`}
         />
-        {/* folds */}
         {perFold.map((f, i) => (
           <div
             key={f.fold}
-            className="absolute w-[9px] h-[9px] rounded-full border"
+            className="absolute w-[10px] h-[10px] rounded-full border-2"
             style={{
-              left: `calc(${pct(f.metric)}% - 4.5px)`,
-              top: 30 - ((i % 3) - 1) * 11,
+              left: `calc(${pct(f.metric)}% - 5px)`,
+              top: 31 - ((i % 3) - 1) * 12,
               background: 'var(--bg-panel)',
               borderColor: 'var(--accent)',
             }}
             title={`${f.heldOutLabel}: ${num(f.metric, 3)}`}
           />
         ))}
-        {/* labels */}
+        {/* the no-skill marker is labelled where it sits, not in the middle of the axis */}
+        <span
+          className="absolute num text-micro whitespace-nowrap"
+          style={{ left: `${pct(nullValue)}%`, top: 0, transform: 'translateX(-50%)', color: 'var(--text-tertiary)' }}
+        >
+          no skill
+        </span>
         <div className="absolute inset-x-0 bottom-0 flex justify-between num text-micro text-tertiary">
           <span>{num(lo, 2)}</span>
           <span>{num(hi, 2)}</span>
         </div>
       </div>
 
-      <ul className="flex flex-col gap-0.5">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5">
         {perFold.map((f) => (
           <li key={f.fold} className="flex justify-between text-micro">
-            <span className="text-tertiary num">{f.heldOutLabel}</span>
+            <span className="text-tertiary num truncate">{f.heldOutLabel}</span>
             <span className="num text-secondary">{num(f.metric, 3)}</span>
           </li>
         ))}
       </ul>
-
-      <p
-        className={cx('text-sec leading-snug', spread > 0.12 ? '' : 'text-tertiary')}
-        style={spread > 0.12 ? { color: 'var(--caution)' } : undefined}
-      >
-        {spread > 0.12
-          ? `Folds disagree by a standard deviation of ${num(spread, 3)}. The answer depends substantially on which patients were held out, which is why the headline interval is wide, and why a single number from a single split would have been misleading.`
-          : `Folds agree closely (sd ${num(spread, 3)}), so the headline is not an artifact of one convenient split.`}
-      </p>
     </div>
   );
 }
 
 function CalibrationPlot({ points }: { points: { predicted: number; observed: number }[] }) {
-  const size = 200;
+  const size = 132;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Calibration plot">
-      <rect x={0} y={0} width={size} height={size} fill="var(--bg-base)" stroke="var(--border-subtle)" />
+    <svg
+      width={size}
+      height={size}
+      viewBox={`0 0 ${size} ${size}`}
+      className="shrink-0"
+      role="img"
+      aria-label="Calibration plot"
+    >
+      <rect x={0} y={0} width={size} height={size} rx={4} fill="var(--bg-base)" stroke="var(--border-subtle)" />
       <line x1={0} y1={size} x2={size} y2={0} stroke="var(--border-strong)" strokeDasharray="3 3" />
       <polyline
         points={points.map((p) => `${p.predicted * size},${size - p.observed * size}`).join(' ')}
@@ -172,11 +243,8 @@ function CalibrationPlot({ points }: { points: { predicted: number; observed: nu
         strokeWidth={1.6}
       />
       {points.map((p, i) => (
-        <circle key={i} cx={p.predicted * size} cy={size - p.observed * size} r={3} fill="var(--accent)" />
+        <circle key={i} cx={p.predicted * size} cy={size - p.observed * size} r={2.5} fill="var(--accent)" />
       ))}
-      <text x={4} y={size - 5} fontSize={9} fill="var(--text-tertiary)">
-        predicted →
-      </text>
     </svg>
   );
 }
@@ -188,11 +256,18 @@ function KaplanMeier({ curves }: { curves: SurvivalCurve[] }) {
   const colors = ['var(--negative)', 'var(--accent)'];
 
   return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Kaplan–Meier curves by predicted risk">
-      <rect x={30} y={6} width={w - 40} height={h - 34} fill="var(--bg-base)" stroke="var(--border-subtle)" />
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Kaplan-Meier curves by predicted risk">
+      <rect x={30} y={6} width={w - 40} height={h - 34} rx={4} fill="var(--bg-base)" stroke="var(--border-subtle)" />
       {[0, 0.25, 0.5, 0.75, 1].map((f) => (
         <g key={f}>
-          <line x1={30} y1={6 + (1 - f) * (h - 40)} x2={w - 10} y2={6 + (1 - f) * (h - 40)} stroke="var(--border-subtle)" strokeOpacity={0.5} />
+          <line
+            x1={30}
+            y1={6 + (1 - f) * (h - 40)}
+            x2={w - 10}
+            y2={6 + (1 - f) * (h - 40)}
+            stroke="var(--border-subtle)"
+            strokeOpacity={0.5}
+          />
           <text x={26} y={10 + (1 - f) * (h - 40)} fontSize={9} fill="var(--text-tertiary)" textAnchor="end">
             {(f * 100).toFixed(0)}
           </text>
@@ -214,26 +289,16 @@ function KaplanMeier({ curves }: { curves: SurvivalCurve[] }) {
   );
 }
 
-/**
- * The log-rank statistic, computed from the curves rather than asserted. Two curves that
- * separate visually but do not separate statistically is the exact failure mode a survival
- * panel exists to prevent.
- */
 function SurvivalReadout({ curves, result }: { curves: SurvivalCurve[]; result: ExperimentResult }) {
   const high = curves.find((c) => c.stratum === 'predicted_high_risk');
   const low = curves.find((c) => c.stratum === 'predicted_low_risk');
   const cIndex = result.metrics.find((m) => m.name.toLowerCase().includes('concordance'));
 
-  const medianOf = (c?: SurvivalCurve) => {
-    if (!c) return null;
-    const crossing = c.points.find((p) => p.survival <= 0.5);
-    return crossing?.t ?? null;
-  };
-
+  const medianOf = (c?: SurvivalCurve) => c?.points.find((p) => p.survival <= 0.5)?.t ?? null;
   const p = logRankApprox(high, low);
 
   return (
-    <div className="flex flex-col gap-2 max-w-[420px]">
+    <div className="flex flex-col gap-3 max-w-[420px] min-w-[300px]">
       <div className="flex flex-col gap-1">
         {curves.map((c, i) => (
           <div key={c.stratum} className="flex items-center gap-2 text-sec">
@@ -251,40 +316,33 @@ function SurvivalReadout({ curves, result }: { curves: SurvivalCurve[]; result: 
         ))}
       </div>
 
-      <div className="flex flex-col gap-1 border-t border-subtle pt-2">
-        <div className="flex justify-between text-sec">
-          <span className="text-tertiary">
-            <TermGloss term="kaplan_meier">log-rank</TermGloss> p
-          </span>
-          <span className={cx('num', p !== null && p < 0.05 ? 'text-primary' : 'text-caution')}>
-            {p === null ? '—' : pValue(p)}
-          </span>
-        </div>
-        {cIndex && (
-          <div className="flex justify-between text-sec">
-            <span className="text-tertiary">
-              <TermGloss term="c_index">concordance index</TermGloss>
-            </span>
-            <span className="num text-primary">
-              {num(cIndex.value, 3)}{' '}
-              <span className="text-tertiary text-micro">
-                [{num(cIndex.ci95[0], 2)}–{num(cIndex.ci95[1], 2)}]
-              </span>
-            </span>
-          </div>
-        )}
-      </div>
-
-      <p className="text-sec text-secondary leading-relaxed">
-        {p !== null && p < 0.05
-          ? 'The curves separate by more than chance would produce. Note that the split into high and low risk was made using the model’s own predictions, so this is a description of the model, not an independent validation of it.'
-          : 'The curves do not separate by more than chance would produce at this sample size. Visual separation between two Kaplan–Meier curves is easy to over-read; this is the number that decides it.'}
-      </p>
+      <StatGroup label="Does the separation hold up">
+        <FigureRow cols={2}>
+          <Figure
+            value={p === null ? '—' : pValue(p)}
+            label="log-rank p"
+            tone={p !== null && p < 0.05 ? 'default' : 'caution'}
+          />
+          {cIndex && (
+            <Figure
+              value={num(cIndex.value, 3)}
+              label="concordance index"
+              sub={`[${num(cIndex.ci95[0], 2)}–${num(cIndex.ci95[1], 2)}]`}
+              tone="muted"
+            />
+          )}
+        </FigureRow>
+        <p className="text-micro text-tertiary leading-snug">
+          {p !== null && p < 0.05
+            ? 'The curves separate by more than chance would produce. The split into high and low risk used the model’s own predictions, so this describes the model rather than independently validating it.'
+            : 'The curves do not separate by more than chance at this sample size. Visual separation between two Kaplan-Meier curves is easy to over-read.'}
+        </p>
+      </StatGroup>
     </div>
   );
 }
 
-/** Mantel–Haenszel log-rank, approximated from the step curves we already computed. */
+/** Mantel-Haenszel log-rank, approximated from the step curves already computed. */
 function logRankApprox(a?: SurvivalCurve, b?: SurvivalCurve): number | null {
   if (!a || !b || a.points.length < 3 || b.points.length < 3) return null;
 
@@ -320,6 +378,6 @@ function logRankApprox(a?: SurvivalCurve, b?: SurvivalCurve): number | null {
   }
   if (V <= 0) return null;
   const chi = ((O - E) * (O - E)) / V;
-  // survival function of chi-square with 1 df
   return Math.exp(-0.5 * chi) * Math.sqrt(2 / (Math.PI * Math.max(chi, 1e-6)));
 }
+

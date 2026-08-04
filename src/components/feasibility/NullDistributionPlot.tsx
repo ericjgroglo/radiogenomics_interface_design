@@ -33,10 +33,13 @@ export interface NullDistributionPlotProps {
   className?: string;
 }
 
-const W = 720;
-const NULL_H = 96;
-const LANE_H = 19;
-const PAD = { top: 26, right: 18, bottom: 40, left: 18 };
+const W = 760;
+const NULL_H = 88;
+const ROW_H = 17;
+/** Labels get a reserved column so no name can ever run off the plot. */
+const GUTTER = 196;
+const PAD = { top: 26, right: 20, bottom: 42, left: 12 };
+const MAX_LABEL = 30;
 
 export function NullDistributionPlot({
   nullDistribution,
@@ -77,38 +80,25 @@ export function NullDistributionPlot({
     return { nullEffects, p95, nullMax, lo, hi, smoothed, peak, bins, width };
   }, [nullDistribution, candidates]);
 
-  const innerW = W - PAD.left - PAD.right;
-  const x = (v: number) => PAD.left + ((v - model.lo) / (model.hi - model.lo)) * innerW;
+  const plotLeft = PAD.left + GUTTER;
+  const innerW = W - plotLeft - PAD.right;
+  const x = (v: number) => plotLeft + ((v - model.lo) / (model.hi - model.lo)) * innerW;
 
-  // Lay candidates into lanes so labels do not collide.
-  const lanes = useMemo(() => {
-    const sorted = [...candidates].sort((a, b) => b.imageabilityScore - a.imageabilityScore);
-    const placed: { candidate: ImageabilityCandidate; lane: number }[] = [];
-    const laneRight: number[] = [];
-    for (const c of sorted) {
-      const px = x(c.imageabilityScore);
-      const labelWidth = Math.min(190, c.targetLabel.length * 5.6 + 20);
-      const left = px - labelWidth - 6;
-      let lane = laneRight.findIndex((r) => r < left);
-      if (lane === -1) {
-        lane = laneRight.length;
-        laneRight.push(0);
-      }
-      laneRight[lane] = px + 8;
-      placed.push({ candidate: c, lane });
-    }
-    return placed;
-  }, [candidates, model.lo, model.hi]);
+  // One row per candidate, in rank order. A reserved label column removes the collision
+  // problem entirely, and ranked rows are what a reader is actually scanning for.
+  const rows = useMemo(
+    () => [...candidates].sort((a, b) => b.imageabilityScore - a.imageabilityScore),
+    [candidates],
+  );
 
-  const laneCount = Math.max(1, Math.max(...lanes.map((l) => l.lane)) + 1);
-  const H = PAD.top + NULL_H + laneCount * LANE_H + PAD.bottom;
+  const H = PAD.top + NULL_H + rows.length * ROW_H + PAD.bottom;
   const nullBase = PAD.top + NULL_H;
 
   const areaPath = useMemo(() => {
     const step = (model.hi - model.lo) / model.bins;
     const pts = model.smoothed.map((v, i) => {
       const cx0 = x(model.lo + (i + 0.5) * step);
-      const cy = nullBase - (v / model.peak) * (NULL_H - 8);
+      const cy = nullBase - (v / model.peak) * (NULL_H - 10);
       return `${cx0.toFixed(1)},${cy.toFixed(1)}`;
     });
     return `M${x(model.lo).toFixed(1)},${nullBase} L${pts.join(' L')} L${x(model.hi).toFixed(1)},${nullBase} Z`;
@@ -124,34 +114,52 @@ export function NullDistributionPlot({
         role="img"
         aria-label={`Permutation null distribution with ${candidates.length} candidate scores plotted against it`}
       >
-        {/* zero line */}
-        <line x1={x(0)} y1={PAD.top - 8} x2={x(0)} y2={nullBase} stroke="var(--border-strong)" strokeWidth={1} />
-
-        {/* the null: what this dataset produces from nothing */}
+        {/* the null: what this dataset scores from nothing */}
+        <text x={plotLeft} y={PAD.top - 12} fontSize={10} fill="var(--text-tertiary)">
+          scores from shuffled labels
+        </text>
+        <line x1={x(0)} y1={PAD.top - 4} x2={x(0)} y2={nullBase} stroke="var(--border-strong)" strokeWidth={1} />
         <path d={areaPath} fill="var(--border-strong)" fillOpacity={0.5} />
         <path d={areaPath} fill="none" stroke="var(--text-tertiary)" strokeWidth={1} strokeOpacity={0.6} />
 
-        {/* noise floor */}
+        {/* noise floor, carried down through every row so "cleared it" is one glance */}
         <line
           x1={x(model.p95)}
-          y1={PAD.top - 14}
+          y1={PAD.top - 4}
           x2={x(model.p95)}
-          y2={nullBase + laneCount * LANE_H + 4}
+          y2={nullBase + rows.length * ROW_H + 6}
           stroke="var(--caution)"
           strokeWidth={1}
           strokeDasharray="3 3"
         />
-        <text x={x(model.p95) + 5} y={PAD.top - 6} fill="var(--caution)" fontSize={10}>
+        <text x={x(model.p95) + 5} y={PAD.top - 12} fill="var(--caution)" fontSize={10}>
           noise floor
         </text>
 
-        {/* baseline */}
-        <line x1={PAD.left} y1={nullBase} x2={W - PAD.right} y2={nullBase} stroke="var(--border-subtle)" strokeWidth={1} />
+        <line
+          x1={plotLeft}
+          y1={nullBase}
+          x2={W - PAD.right}
+          y2={nullBase}
+          stroke="var(--border-subtle)"
+          strokeWidth={1}
+        />
+        <text
+          x={plotLeft - 10}
+          y={nullBase + 14}
+          textAnchor="end"
+          fontSize={10}
+          fill="var(--text-tertiary)"
+          className="uppercase"
+          style={{ letterSpacing: '0.08em' }}
+        >
+          candidate
+        </text>
 
-        {/* candidates */}
-        {lanes.map(({ candidate: c, lane }) => {
+        {/* candidates, in rank order */}
+        {rows.map((c, i) => {
           const px = x(c.imageabilityScore);
-          const py = nullBase + 10 + lane * LANE_H;
+          const py = nullBase + 22 + i * ROW_H;
           const cleared = c.imageabilityScore > model.p95 && c.fdrQ < 0.1;
           const confounded = (siteAssociation[c.targetId] ?? 0) > 0.25;
           const isActive = activeTargetId === c.targetId || hovered === c.targetId;
@@ -160,17 +168,39 @@ export function NullDistributionPlot({
             : confounded
               ? 'var(--caution)'
               : 'var(--accent)';
+          const label = c.targetLabel.replace(' (Hallmark)', '');
+          const shown = label.length > MAX_LABEL ? `${label.slice(0, MAX_LABEL - 1)}…` : label;
 
           return (
             <g
               key={c.targetId}
-              onMouseEnter={ () => setHovered(c.targetId)}
-              onMouseLeave={ () => setHovered(null)}
-              onClick={ () => onSelect?.(c)}
+              onMouseEnter={() => setHovered(c.targetId)}
+              onMouseLeave={() => setHovered(null)}
+              onClick={() => onSelect?.(c)}
               style={{ cursor: onSelect ? 'pointer' : 'default' }}
             >
-              {/* stem down from the null baseline, so the comparison is spatial */}
-              <line x1={px} y1={nullBase} x2={px} y2={py} stroke={color} strokeWidth={isActive ? 1.5 : 1} strokeOpacity={0.55} />
+              <title>{`${label} · score ${num(c.imageabilityScore, 3)}`}</title>
+              {isActive && (
+                <rect
+                  x={PAD.left}
+                  y={py - 8}
+                  width={W - PAD.left - PAD.right}
+                  height={ROW_H}
+                  fill="var(--bg-panel-raised)"
+                />
+              )}
+              <text
+                x={PAD.left + 4}
+                y={py + 3.5}
+                fontSize={10}
+                fill={isActive ? 'var(--text-primary)' : cleared ? 'var(--text-secondary)' : 'var(--text-tertiary)'}
+                className="pointer-events-none"
+              >
+                {confounded && cleared ? '⚠ ' : ''}
+                {shown}
+              </text>
+              {/* stem from zero, so length reads as magnitude */}
+              <line x1={x(0)} y1={py} x2={px} y2={py} stroke={color} strokeWidth={1} strokeOpacity={0.3} />
               {/* interval */}
               <line
                 x1={x(c.ci95[0])}
@@ -179,31 +209,28 @@ export function NullDistributionPlot({
                 y2={py}
                 stroke={color}
                 strokeWidth={isActive ? 3 : 2}
-                strokeOpacity={0.35}
+                strokeOpacity={0.4}
                 strokeLinecap="round"
               />
               <circle cx={px} cy={py} r={isActive ? 4 : 3} fill={color} />
-              <text
-                x={px - 8}
-                y={py + 3.5}
-                textAnchor="end"
-                fontSize={10}
-                fill={isActive ? 'var(--text-primary)' : cleared ? 'var(--text-secondary)' : 'var(--text-tertiary)'}
-                className="pointer-events-none"
-              >
-                {confounded && cleared ? '⚠ ' : ''}
-                {c.targetLabel.replace(' (Hallmark)', '')}
-              </text>
             </g>
           );
         })}
 
         {/* axis */}
+        <line
+          x1={plotLeft}
+          y1={H - PAD.bottom + 8}
+          x2={W - PAD.right}
+          y2={H - PAD.bottom + 8}
+          stroke="var(--border-subtle)"
+          strokeWidth={1}
+        />
         {[model.lo, 0, model.p95, model.hi].map((v, i) => (
           <text
             key={i}
             x={x(v)}
-            y={H - PAD.bottom + 26}
+            y={H - PAD.bottom + 21}
             textAnchor="middle"
             fontSize={10}
             fill="var(--text-tertiary)"
@@ -212,7 +239,13 @@ export function NullDistributionPlot({
             {num(v, 2)}
           </text>
         ))}
-        <text x={W / 2} y={H - 6} textAnchor="middle" fontSize={10} fill="var(--text-tertiary)">
+        <text
+          x={plotLeft + innerW / 2}
+          y={H - 5}
+          textAnchor="middle"
+          fontSize={10}
+          fill="var(--text-tertiary)"
+        >
           how much of this target’s variation the quick image measurements explain →
         </text>
       </svg>

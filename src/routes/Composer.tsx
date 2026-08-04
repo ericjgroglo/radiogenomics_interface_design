@@ -46,8 +46,10 @@ import {
   Button,
   Field,
   ModalityChip,
+  PageHeader,
   Panel,
   Select,
+  StatGroup,
   TermGloss,
   TextInput,
   Toggle,
@@ -153,30 +155,26 @@ export function Composer() {
 
   return (
     <div className="grid grid-rows-[1fr_auto] h-full">
-      <div className="p-4 grid grid-cols-[1fr_336px] gap-4 items-start max-w-[1460px] overflow-auto">
-        <div className="flex flex-col gap-2 min-w-0">
-          <header className="flex items-baseline justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-xl text-primary">{parent ? `Fork of ${parent.name}` : 'Compose an experiment'}</h1>
-              <p className="text-sec text-secondary max-w-[720px] leading-relaxed">
-                Every step has a working default. Change what you have a reason to change; the rest is
-                recorded exactly as it ran.
-              </p>
-            </div>
-            <div className="flex flex-col items-end gap-0.5 shrink-0">
-              <span className="text-micro uppercase tracking-wide text-tertiary">effective n</span>
-              <span className={cx('num text-md', dropped > 0 ? 'text-caution' : 'text-primary')}>
-                {integer(n)}
-                {dropped > 0 && <span className="text-micro text-tertiary"> / {integer(n + dropped)}</span>}
-              </span>
-            </div>
-          </header>
+      <div className="px-6 py-5 grid grid-cols-[1fr_336px] gap-5 items-start overflow-auto" style={{ maxWidth: 1520 }}>
+        <div className="flex flex-col gap-4 min-w-0">
+          <PageHeader
+            step={{ n: 3, of: 5 }}
+            title={parent ? `Fork of ${parent.name}` : 'Build an experiment'}
+            lede="Every step has a working default. Change what you have a reason to change; the rest is recorded exactly as it ran."
+            actions={
+              <StatGroup label="Effective n" hint={dropped > 0 ? `${integer(dropped)} excluded` : 'all patients'}>
+                <span
+                  className="num text-lg leading-none"
+                  style={{ color: dropped > 0 ? 'var(--caution)' : 'var(--text-primary)' }}
+                >
+                  {integer(n)}
+                  <span className="text-micro text-tertiary"> / {integer(n + dropped)}</span>
+                </span>
+              </StatGroup>
+            }
+            meta={dropped > 0 ? <span>{reasons.join('; ')}</span> : undefined}
+          />
 
-          {dropped > 0 && (
-            <p className="text-micro text-tertiary leading-snug">
-              {integer(dropped)} patients excluded, {reasons.join('; ')}.
-            </p>
-          )}
 
           <div className="flex flex-col gap-1.5 mt-1">
             {steps.map((step, i) => (
@@ -277,7 +275,7 @@ function FooterBar({
 
       <div className="flex items-center gap-3">
         <Button variant="primary" disabledReason={blockedReason} onClick={onRun}>
-          {busy ? 'Starting…' : 'Run'}
+          {busy ? 'Starting…' : 'Run experiment'}
         </Button>
         {blockedReason ? (
           <span className="text-sec" style={{ color: 'var(--negative)' }}>

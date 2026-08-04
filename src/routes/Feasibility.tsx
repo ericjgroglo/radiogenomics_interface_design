@@ -28,6 +28,8 @@ import {
   Button,
   EmptyState,
   ModalityChipRow,
+  Page,
+  PageHeader,
   Panel,
   TermGloss,
   WarningList,
@@ -110,17 +112,20 @@ export function Feasibility() {
   const nothingCleared = Boolean(scan) && cleared.length === 0;
 
   return (
-    <div className="p-4 grid grid-cols-[1fr_336px] gap-4 items-start max-w-[1460px]">
-      <div className="flex flex-col gap-3 min-w-0">
-        <header className="flex flex-col gap-1">
-          <h1 className="text-xl text-primary">Feasibility scan</h1>
-          <p className="text-sec text-secondary max-w-[790px] leading-relaxed">
-            Before committing a week of GPU time to a target, ask a cheaper question: does anything in
-            this expression data track what the images look like at all? This measures a few dozen fast
-            image properties. Nothing is trained, and scores every candidate against what{' '}
-            <TermGloss term="permutation_null">shuffled labels</TermGloss> produce on the same data.
-          </p>
-        </header>
+    <Page width="wide" className="grid grid-cols-[1fr_336px] gap-5 items-start">
+      <div className="flex flex-col gap-5 min-w-0">
+        <PageHeader
+          step={{ n: 2, of: 5 }}
+          title="Screen the data"
+          lede={
+            <>
+              Before committing a week of GPU time to a target, ask a cheaper question: does anything in
+              this expression data track what the images look like at all? This measures a few dozen fast
+              image properties, nothing is trained, and scores every candidate against what{' '}
+              <TermGloss term="permutation_null">shuffled labels</TermGloss> produce on the same data.
+            </>
+          }
+        />
 
         {!scan && !running && !guided && (
           <Panel>
@@ -177,7 +182,7 @@ export function Feasibility() {
       </div>
 
       <AdvisorRail onDontKnow={runGuided} dontKnowBusy={guided} className="sticky top-0" />
-    </div>
+    </Page>
   );
 }
 

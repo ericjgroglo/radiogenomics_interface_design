@@ -27,6 +27,8 @@ import {
   Button,
   ComparabilityBadge,
   EmptyState,
+  Page,
+  PageHeader,
   Panel,
   Select,
 } from '@/components/primitives';
@@ -81,7 +83,7 @@ export function Compare() {
 
   if (completed.length === 0) {
     return (
-      <div className="p-4">
+      <Page>
         <Panel>
           <EmptyState
             title="Nothing to compare yet"
@@ -89,23 +91,18 @@ export function Compare() {
             action={<Button variant="primary" onClick={ () => navigate('/compose')}>Compose an experiment</Button>}
           />
         </Panel>
-      </div>
+      </Page>
     );
   }
 
   return (
-    <div className="p-4 flex flex-col gap-3 max-w-[1400px]">
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-xl text-primary">Compare</h1>
-          <p className="text-sec text-secondary max-w-[760px] leading-relaxed">
-            Whether two numbers can be read side by side is decided before the numbers are drawn. Runs on
-            different data, different splits or different targets are each valid on their own terms, the
-            difference between them is not a measurement of anything.
-          </p>
-        </div>
-        {selected.length >= 2 && <ComparabilityBadge report={report} />}
-      </header>
+    <Page width="wide">
+      <PageHeader
+        step={{ n: 5, of: 5 }}
+        title="Compare"
+        lede="Whether two numbers can be read side by side is decided before the numbers are drawn. Runs on different data, different splits or different targets are each valid on their own terms; the difference between them is not a measurement of anything."
+        actions={selected.length >= 2 ? <ComparabilityBadge report={report} /> : undefined}
+      />
 
       <Panel title="Runs in this comparison" bodyClassName="flex flex-col gap-2">
         <div className="flex flex-wrap gap-1.5">
@@ -145,7 +142,7 @@ export function Compare() {
           <RecipeDiffTable experiments={selected} report={report} />
         </>
       )}
-    </div>
+    </Page>
   );
 }
 
@@ -301,7 +298,7 @@ function MetricTable({ experiments, incomparable }: { experiments: Experiment[];
               <tr key={e.id} className={cx('border-b border-subtle/60 last:border-0', isBest && 'bg-positive/[0.06]')}>
                 <td className="px-3 py-2 num text-micro text-tertiary align-top">{String.fromCharCode(65 + i)}</td>
                 <td className="px-2 py-2 align-top">
-                  <div className="flex flex-col gap-0.5 max-w-[280px]">
+                  <div className="flex flex-col gap-0.5 max-w-[420px]">
                     <span className="text-base text-primary truncate">{e.name}</span>
                     <span className="num text-micro text-tertiary">
                       {ENCODER_LABELS[e.encoder].label} · {VALIDATION_LABELS[e.validation.kind]} · seed{' '}

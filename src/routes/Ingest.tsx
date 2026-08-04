@@ -12,7 +12,11 @@
  * is why every check renders its description even when it passes.
  */
 import { useState } from 'react';
-import { Tabs } from '@/components/primitives';
+import {
+  Page,
+  PageHeader,
+  Tabs,
+} from '@/components/primitives';
 import { PrivacyGate } from '@/components/ingest/PrivacyGate';
 import { ExpressionUpload } from '@/components/ingest/ExpressionUpload';
 import { ClinicalUpload } from '@/components/ingest/ClinicalUpload';
@@ -33,15 +37,12 @@ export function Ingest() {
   const review = staged.filter((r) => r.status === 'quarantined').length;
 
   return (
-    <div className="p-4 flex flex-col gap-3 max-w-[1180px]">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-xl text-primary">Ingest</h1>
-        <p className="text-sec text-secondary max-w-[780px] leading-relaxed">
-          Nothing enters the workspace until it clears de-identification. Expression and clinical
-          tables are parsed here too, and every inference the parser makes is put to you as a question
-          rather than applied silently, getting the units wrong invalidates everything downstream.
-        </p>
-      </header>
+    <Page>
+      <PageHeader
+        step={{ n: 1, of: 5 }}
+        title="Bring in data"
+        lede="Nothing enters the workspace until it clears de-identification. Expression and clinical tables are parsed here too, and every inference the parser makes is put to you as a question rather than applied silently. Getting the units wrong invalidates everything downstream."
+      />
 
       <Tabs<Tab>
         active={tab}
@@ -103,6 +104,6 @@ export function Ingest() {
           clinicalDraft={clinicalDraft}
         />
       )}
-    </div>
+    </Page>
   );
 }

@@ -32,6 +32,8 @@ import {
   Button,
   EmptyState,
   LiveMetricStrip,
+  Page,
+  PageHeader,
   Panel,
   PhaseProgress,
   ProvenanceStrip,
@@ -74,11 +76,11 @@ export function RunView() {
 
   if (!experiment) {
     return (
-      <div className="p-4">
+      <Page>
         <Panel>
           <EmptyState title="No such experiment" detail="It may have been deleted, or the page was reloaded, the mock service keeps experiments in memory only." />
         </Panel>
-      </div>
+      </Page>
     );
   }
 
@@ -86,13 +88,13 @@ export function RunView() {
   const running = experiment.status === 'running';
 
   return (
-    <div className="p-4 flex flex-col gap-3 max-w-[1240px]">
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1 min-w-0">
-          <h1 className="text-xl text-primary truncate">{experiment.name}</h1>
-          <RecipeLine experiment={experiment} />
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
+    <Page>
+      <PageHeader
+        step={{ n: 3, of: 5 }}
+        title={experiment.name}
+        meta={<RecipeLine experiment={experiment} />}
+        actions={
+          <>
           {running ? (
             <Button
               variant="danger"
@@ -103,12 +105,13 @@ export function RunView() {
               Cancel
             </Button>
           ) : (
-            <Button variant="primary" onClick={ () => navigate(`/experiments/${experiment.id}`)}>
+            <Button variant="primary" onClick={() => navigate(`/experiments/${experiment.id}`)}>
               View results
             </Button>
           )}
-        </div>
-      </header>
+          </>
+        }
+      />
 
       <Panel bodyClassName="flex flex-col gap-3">
         <PhaseProgress telemetry={t} />
@@ -171,7 +174,7 @@ export function RunView() {
       <ProvenanceStrip provenance={experiment.provenance} lineageExperiments={experiments} onOpenExperiment={(x) => navigate(`/experiments/${x}`)} />
 
       {running && !t && <Spinner label="waiting for the first telemetry frame…" />}
-    </div>
+    </Page>
   );
 }
 

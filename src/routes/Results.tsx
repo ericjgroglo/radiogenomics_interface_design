@@ -26,6 +26,8 @@ import {
   Button,
   EmptyState,
   ModalityChipRow,
+  Page,
+  PageHeader,
   Panel,
   ProvenanceStrip,
   Tabs,
@@ -61,7 +63,7 @@ export function Results() {
 
   if (!experiment) {
     return (
-      <div className="p-4">
+      <Page>
         <Panel>
           <EmptyState
             title="No such experiment"
@@ -69,13 +71,13 @@ export function Results() {
             action={<Button onClick={ () => navigate('/')}>Back to workspace</Button>}
           />
         </Panel>
-      </div>
+      </Page>
     );
   }
 
   if (!result) {
     return (
-      <div className="p-4">
+      <Page>
         <Panel>
           <EmptyState
             title={`This run is ${experiment.status}`}
@@ -89,7 +91,7 @@ export function Results() {
             }
           />
         </Panel>
-      </div>
+      </Page>
     );
   }
 
@@ -125,41 +127,42 @@ export function Results() {
   const inComparison = comparisonIds.includes(experiment.id);
 
   return (
-    <div className="p-4 flex flex-col gap-3 max-w-[1300px]">
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1 min-w-0">
-          <h1 className="text-xl text-primary">{experiment.name}</h1>
-          <RecipeLine experiment={experiment} targetLabel={target?.label ?? null} />
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <Button
-            variant={inComparison ? 'primary' : 'secondary'}
-            onClick={ () => toggleComparison(experiment.id)}
-          >
-            {inComparison ? 'In comparison ✓' : 'Add to comparison'}
-          </Button>
-          <Button onClick={ () => navigate(`/compose/${experiment.id}`)}>Fork</Button>
-        </div>
-      </header>
+    <Page width="wide">
+      <PageHeader
+        step={{ n: 4, of: 5 }}
+        title={experiment.name}
+        actions={
+          <>
+            <Button
+              variant={inComparison ? 'primary' : 'secondary'}
+              onClick={() => toggleComparison(experiment.id)}
+            >
+              {inComparison ? 'In comparison ✓' : 'Add to comparison'}
+            </Button>
+            <Button onClick={() => navigate(`/compose/${experiment.id}`)}>Fork</Button>
+          </>
+        }
+        meta={<RecipeLine experiment={experiment} targetLabel={target?.label ?? null} />}
+      />
 
-      {/* the verdict, and forbid softening this */}
+      {/* The verdict is the headline of this screen. It is never softened. */}
       <section
-        className="rounded border p-3 flex flex-col gap-1.5"
+        className="rounded-md border p-4 flex items-start gap-4"
         style={{ borderColor: verdict.color, background: verdict.bg }}
         role={result.verdict.kind === 'suspect' ? 'alert' : undefined}
       >
-        <div className="flex items-center gap-2">
-          <span
-            className="num text-micro uppercase tracking-wide px-1.5 rounded-sm border"
-            style={{ color: verdict.color, borderColor: verdict.color }}
-          >
-            {verdict.label}
-          </span>
-          <span className="text-base font-medium" style={{ color: verdict.color }}>
+        <span
+          className="num text-micro uppercase tracking-[0.12em] px-2 py-1 rounded-sm border shrink-0 mt-0.5"
+          style={{ color: verdict.color, borderColor: verdict.color }}
+        >
+          {verdict.label}
+        </span>
+        <div className="flex flex-col gap-1.5 min-w-0">
+          <span className="text-md font-medium leading-snug" style={{ color: verdict.color }}>
             {result.verdict.headline}
           </span>
+          <p className="text-base text-secondary leading-relaxed max-w-[88ch]">{result.verdict.detail}</p>
         </div>
-        <p className="text-sec text-secondary leading-relaxed max-w-[900px]">{result.verdict.detail}</p>
       </section>
 
       <RefinementBar experiment={experiment} onRun={runRefinement} busyId={busyRefinement} />
@@ -206,7 +209,7 @@ export function Results() {
         lineageExperiments={experiments}
         onOpenExperiment={(x) => navigate(`/experiments/${x}`)}
       />
-    </div>
+    </Page>
   );
 }
 

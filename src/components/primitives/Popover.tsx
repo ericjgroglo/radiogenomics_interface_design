@@ -55,7 +55,7 @@ export function Popover({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
-        triggerRef.current?.focus;
+        triggerRef.current?.focus();
       }
     };
     const onClickAway = (e: MouseEvent) => {

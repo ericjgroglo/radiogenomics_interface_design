@@ -106,7 +106,7 @@ export function EmbeddingScatter({
   // ---- d3 render ----
   useEffect(() => {
     const svg = d3.select(svgRef.current);
-    svg.selectAll('*').remove;
+    svg.selectAll('*').remove();
     if (data.length === 0) return;
 
     const margin = { top: 10, right: 10, bottom: 26, left: 34 };
